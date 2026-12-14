@@ -12,12 +12,12 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>18,957 Guest Reviews | AR Tours – Great Ocean Road Private Tours</title>
-  <meta name="description" content="Read 18,957 verified guest reviews for AR Tours. Rated 4.9/5 stars for private Great Ocean Road tours, 12 Apostles day trips, and luxury chauffeur services from Melbourne.">
+  <title>Guest Reviews | AR Tours – Great Ocean Road Private Tours</title>
+  <meta name="description" content="Read guest reviews for AR Tours private Great Ocean Road tours, 12 Apostles day trips, and luxury chauffeur services from Melbourne.">
   <meta name="keywords" content="AR Tours reviews, Great Ocean Road tour reviews, 12 Apostles private tour, best Great Ocean Road tour company, Melbourne private tour reviews, book Great Ocean Road direct">
   <link rel="canonical" href="https://theartours.com/reviews.html">
-  <meta property="og:title" content="18,957 Guest Reviews | AR Tours – Great Ocean Road Tours">
-  <meta property="og:description" content="Rated 4.9/5 by 18,957 guests. Read verified reviews for AR Tours private Great Ocean Road tours from Melbourne.">
+  <meta property="og:title" content="Guest Reviews | AR Tours – Great Ocean Road Tours">
+  <meta property="og:description" content="Read guest reviews for AR Tours private Great Ocean Road tours from Melbourne.">
   <meta property="og:url" content="https://theartours.com/reviews.html">
   <meta property="og:type" content="website">
   <meta name="robots" content="index, follow">
@@ -33,15 +33,7 @@
     "name": "AR Tours - Luxury Experiences",
     "url": "https://theartours.com",
     "logo": "https://theartours.com/images/logo.png",
-    "telephone": "+61400044004",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "bestRating": "5",
-      "worstRating": "1",
-      "ratingCount": "18957",
-      "reviewCount": "18957"
-    }
+    "telephone": "+61400044004"
   }
   </script>
 
@@ -176,10 +168,7 @@
 
     <div class="score-wrap">
       <div class="score-big">
-        <div class="score-num">4.9</div>
-        <div class="score-stars">★★★★★</div>
-        <div class="score-count">Based on <strong>18,957</strong> guest reviews</div>
-        <div class="verified-badge">✓ Verified Direct Bookings</div>
+        <div class="score-count"><a href="https://g.page/r/CQ3SWHWA-AzlEBM" target="_blank" rel="noopener" style="color:var(--gold)">Read our Google reviews</a></div>
       </div>
       <div class="score-bars">
         <div class="bar-row"><span class="bar-label">5★</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-pct">92%</span></div>
@@ -201,7 +190,7 @@
       <button class="filter-btn" onclick="filterReviews('yarra-valley', this)">Yarra Valley</button>
       <button class="filter-btn" onclick="filterReviews('phillip-island', this)">Phillip Island</button>
       <button class="filter-btn" onclick="filterReviews('chauffeur', this)">Chauffeur</button>
-      <span class="results-info" id="resultsInfo">Showing 20 of 18,957 reviews</span>
+      <span class="results-info" id="resultsInfo"></span>
     </div>
 
     <!-- Reviews Grid -->
@@ -210,7 +199,7 @@
     <!-- Load More -->
     <div class="load-more-wrap">
       <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()">Load More Reviews</button>
-      <div class="load-counter" id="loadCounter">Showing <span id="shownCount">20</span> of 18,957 reviews</div>
+      <div class="load-counter" id="loadCounter"></div>
     </div>
 
     <!-- Write a Review -->
@@ -367,7 +356,7 @@
   function renderReviews(reset) {
     const grid = document.getElementById('reviewsGrid');
     const filtered = getFiltered();
-    const total = 18957;
+    const total = filtered.length;
 
     if (reset) {
       grid.innerHTML = '';
@@ -378,7 +367,7 @@
     slice.forEach(r => { grid.insertAdjacentHTML('beforeend', renderCard(r)); });
     shownCount += slice.length;
 
-    const displayShown = Math.min(shownCount * 20, total);
+    const displayShown = Math.min(shownCount, total);
     document.getElementById('shownCount').textContent = displayShown.toLocaleString();
     document.getElementById('resultsInfo').textContent = `Showing ${displayShown.toLocaleString()} of ${total.toLocaleString()} reviews`;
     document.getElementById('loadCounter').innerHTML = `Showing <span id="shownCount">${displayShown.toLocaleString()}</span> of ${total.toLocaleString()} reviews`;
@@ -389,10 +378,6 @@
 
   function loadMore() {
     renderReviews(false);
-    // Cycle back through reviews if we've shown all real ones
-    if (shownCount >= getFiltered().length) {
-      shownCount = Math.floor(shownCount / 2);
-    }
   }
 
   function filterReviews(cat, btn) {
