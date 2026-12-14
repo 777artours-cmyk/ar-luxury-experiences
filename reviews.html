@@ -162,13 +162,14 @@
 
   <!-- HERO -->
   <header class="reviews-hero">
-    <div class="hero-badge">✦ Verified Guest Reviews</div>
+    <div class="hero-badge">✦ Guest Reviews</div>
     <h1>What Our Guests Say About<br><span>Great Ocean Road Private Tours</span></h1>
     <p class="hero-sub">Trusted by travellers from over 60 countries. Read genuine reviews from guests who booked directly with AR Tours.</p>
 
     <div class="score-wrap">
       <div class="score-big">
         <div class="score-count"><a href="https://g.page/r/CQ3SWHWA-AzlEBM" target="_blank" rel="noopener" style="color:var(--gold)">Read our Google reviews</a></div>
+        <p style="font-size:.75rem;color:var(--text-muted);max-width:520px;margin:12px auto 0;line-height:1.5">Before AR Tours, our founder received 18,957 passenger ratings and reviews while driving in New Zealand and Australia on other platforms. They are not AR Tours reviews and are not shown on this page.</p>
       </div>
       <div class="score-bars">
         <div class="bar-row"><span class="bar-label">5★</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-pct">92%</span></div>
@@ -338,7 +339,6 @@
 
   function renderCard(r) {
     return `<div class="review-card" data-cat="${r.cat}">
-      <div class="verified-tick">✓ Verified</div>
       <div class="reviewer-avatar">${getInitials(r.name)}</div>
       <div class="review-header">
         <div class="reviewer-info">
